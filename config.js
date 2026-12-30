@@ -6,7 +6,7 @@
 const SITE_CONFIG = {
   brandName: 'PortfoliX',
   tagline: 'Your Personal Portfolio. Your Professional Identity.',
-  startingPrice: '3,500',
+  startingPrice: '1,000',
   currencySymbol: '₹',
   
   // Telegram Customer Support

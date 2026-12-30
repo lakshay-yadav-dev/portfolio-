@@ -324,10 +324,10 @@ function initFaqAccordion() {
 }
 
 // ===================================================================
-// OFFER COUNTDOWN TIMER (DEADLINE: 16-11-2026, 23:59:59 IST)
-// Price: ₹3,200 until 16-11-2026; automatically reverts to ₹3,500 after.
+// OFFER COUNTDOWN TIMER (DEADLINE: 02-01-2027, 23:59:59 IST)
+// Minimal: ₹1,000 -> ₹1,999 | Professional: ₹1,600 -> ₹3,500 | Premium: ₹3,500 -> ₹4,300
 // ===================================================================
-const OFFER_DEADLINE_MS = new Date('2026-11-16T23:59:59+05:30').getTime();
+const OFFER_DEADLINE_MS = new Date('2027-01-02T23:59:59+05:30').getTime();
 let isOfferActive = true;
 
 // 1-Click UPI Payment Configuration
@@ -398,11 +398,21 @@ function updateCountdownTicker() {
 function expireOfferPricing() {
   isOfferActive = false;
 
-  // 1. Update PRICING_PLANS dictionary
+  // 1. Revert all 3 plans in PRICING_PLANS back to regular pricing
+  PRICING_PLANS.minimal.offerPrice = '₹1,999';
+  PRICING_PLANS.minimal.originalPrice = '₹1,999';
+  PRICING_PLANS.minimal.savings = 'Standard Plan';
+  PRICING_PLANS.minimal.amount = 1999;
+
   PRICING_PLANS.professional.offerPrice = '₹3,500';
   PRICING_PLANS.professional.originalPrice = '₹3,500';
   PRICING_PLANS.professional.savings = 'Standard Plan';
   PRICING_PLANS.professional.amount = 3500;
+
+  PRICING_PLANS.premium.offerPrice = '₹4,300';
+  PRICING_PLANS.premium.originalPrice = '₹4,300';
+  PRICING_PLANS.premium.savings = 'Standard Plan';
+  PRICING_PLANS.premium.amount = 4300;
 
   // 2. Hide countdown grid, show expired badge
   const countdownGrid = document.getElementById('countdownGrid');
@@ -411,62 +421,106 @@ function expireOfferPricing() {
   const expiredBadge = document.getElementById('timerExpiredBadge');
   if (expiredBadge) expiredBadge.classList.remove('hidden');
 
+  const timerTitleText = document.getElementById('timerTitleText');
+  if (timerTitleText) timerTitleText.innerText = 'New Year Offer Ended on 2 Jan 2027';
+
   const timerMessage = document.getElementById('timerMessage');
   if (timerMessage) {
-    timerMessage.innerHTML = 'Special Offer ended on 16 Nov 2026. Standard pricing of <strong class="text-white">₹3,500</strong> is now active.';
+    timerMessage.innerHTML = 'New Year Offer ended on 2 Jan 2027. Standard pricing (<strong class="text-white">₹1,999</strong> / <strong class="text-white">₹3,500</strong> / <strong class="text-white">₹4,300</strong>) is now active.';
   }
 
-  // 3. Update Card 2 (Professional)
+  // 3a. Update Card 1 (Minimal)
+  const card1OfferPrice = document.getElementById('card1OfferPrice');
+  if (card1OfferPrice) card1OfferPrice.innerText = '₹1,999';
+  const card1OriginalPrice = document.getElementById('card1OriginalPrice');
+  if (card1OriginalPrice) card1OriginalPrice.classList.add('hidden');
+  const card1DiscountBadge = document.getElementById('card1DiscountBadge');
+  if (card1DiscountBadge) card1DiscountBadge.classList.add('hidden');
+  const card1Subtitle = document.getElementById('card1Subtitle');
+  if (card1Subtitle) card1Subtitle.innerText = 'One-Time Payment • Lifetime Access';
+
+  // 3b. Update Card 2 (Professional)
   const card2OfferPrice = document.getElementById('card2OfferPrice');
   if (card2OfferPrice) card2OfferPrice.innerText = '₹3,500';
-
   const card2OriginalPrice = document.getElementById('card2OriginalPrice');
   if (card2OriginalPrice) card2OriginalPrice.classList.add('hidden');
-
   const card2DiscountBadge = document.getElementById('card2DiscountBadge');
   if (card2DiscountBadge) card2DiscountBadge.classList.add('hidden');
-
   const card2TimerTag = document.getElementById('card2TimerTag');
   if (card2TimerTag) card2TimerTag.classList.add('hidden');
-
   const card2RibbonText = document.getElementById('card2RibbonText');
   if (card2RibbonText) card2RibbonText.innerText = '⭐ Most Popular Choice';
-
   const card2DirectUpiLink = document.getElementById('card2DirectUpiLink');
-  if (card2DirectUpiLink) {
-    card2DirectUpiLink.href = buildUpiUri(3500);
-  }
+  if (card2DirectUpiLink) card2DirectUpiLink.href = buildUpiUri(3500);
   const card2DirectUpiText = document.getElementById('card2DirectUpiText');
-  if (card2DirectUpiText) {
-    card2DirectUpiText.innerText = 'Pay ₹3,500';
-  }
+  if (card2DirectUpiText) card2DirectUpiText.innerText = 'Pay ₹3,500';
 
-  // 4. Update Announcement Banner & Hero
+  // 3c. Update Card 3 (Premium)
+  const card3OfferPrice = document.getElementById('card3OfferPrice');
+  if (card3OfferPrice) card3OfferPrice.innerText = '₹4,300';
+  const card3OriginalPrice = document.getElementById('card3OriginalPrice');
+  if (card3OriginalPrice) card3OriginalPrice.classList.add('hidden');
+  const card3DiscountBadge = document.getElementById('card3DiscountBadge');
+  if (card3DiscountBadge) card3DiscountBadge.classList.add('hidden');
+  const card3Subtitle = document.getElementById('card3Subtitle');
+  if (card3Subtitle) card3Subtitle.innerText = 'One-Time Payment • Lifetime Access';
+
+  // 4. Update Announcement Banner, Hero, Navbar, Mobile Menu, Step 2, Footer
   const navOfferPrice = document.getElementById('navOfferPrice');
   if (navOfferPrice) navOfferPrice.innerText = '₹3,500';
-
   const navOriginalPrice = document.getElementById('navOriginalPrice');
   if (navOriginalPrice) navOriginalPrice.classList.add('hidden');
-
   const navCountdownTag = document.getElementById('navCountdownTag');
   if (navCountdownTag) navCountdownTag.classList.add('hidden');
 
   const heroOfferPrice = document.getElementById('heroOfferPrice');
   if (heroOfferPrice) heroOfferPrice.innerText = '₹3,500';
-
   const heroOriginalPrice = document.getElementById('heroOriginalPrice');
   if (heroOriginalPrice) heroOriginalPrice.classList.add('hidden');
-
   const heroCountdownText = document.getElementById('heroCountdownText');
   if (heroCountdownText) heroCountdownText.innerText = 'Standard One-Time Plan';
 
-  // 5. Update dropdown text if present
+  document.querySelectorAll('.js-pro-original-price').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.js-pro-offer-price').forEach(el => { el.innerText = '₹3,500'; });
+  document.querySelectorAll('.js-offer-label').forEach(el => { el.innerText = 'Pricing'; });
+
+  const step2Desc = document.getElementById('step2Desc');
+  if (step2Desc) step2Desc.innerText = 'Pay ₹3,500 one-time via UPI or Card. Zero recurring monthly subscription bills.';
+
+  const footerCopyText = document.getElementById('footerCopyText');
+  if (footerCopyText) footerCopyText.innerHTML = '&copy; 2026 PortfoliX. Personal Portfolio Websites starting at ₹1,999 (Professional: ₹3,500).';
+
+  // 5. Update Comparison Table
+  const thMinimal = document.getElementById('thMinimal');
+  if (thMinimal) thMinimal.innerText = 'Minimal (₹1,999)';
+  const thProfessional = document.getElementById('thProfessional');
+  if (thProfessional) thProfessional.innerText = 'Professional (₹3,500) ⭐';
+  const thPremium = document.getElementById('thPremium');
+  if (thPremium) thPremium.innerText = 'Premium (₹4,300)';
+
+  const tdMinimalPrice = document.getElementById('tdMinimalPrice');
+  if (tdMinimalPrice) tdMinimalPrice.innerHTML = '<strong class="text-white">₹1,999</strong>';
+  const tdProPrice = document.getElementById('tdProPrice');
+  if (tdProPrice) tdProPrice.innerHTML = '<strong class="text-purple-300">₹3,500</strong>';
+  const tdPremiumPrice = document.getElementById('tdPremiumPrice');
+  if (tdPremiumPrice) tdPremiumPrice.innerHTML = '<strong class="text-white">₹4,300</strong>';
+
+  const tdMinimalSave = document.getElementById('tdMinimalSave');
+  if (tdMinimalSave) tdMinimalSave.innerText = 'Standard Rate';
+  const tdProSave = document.getElementById('tdProSave');
+  if (tdProSave) tdProSave.innerText = 'Standard Rate';
+  const tdPremiumSave = document.getElementById('tdPremiumSave');
+  if (tdPremiumSave) tdPremiumSave.innerText = 'Standard Rate';
+
+  // 6. Update dropdown options
   const planSelect = document.getElementById('orderPlanSelect');
-  if (planSelect && planSelect.options[1]) {
-    planSelect.options[1].text = 'Professional Portfolio — ₹3,500 [Popular]';
+  if (planSelect) {
+    if (planSelect.options[0]) planSelect.options[0].text = 'Minimal Portfolio — ₹1,999';
+    if (planSelect.options[1]) planSelect.options[1].text = 'Professional Portfolio — ₹3,500 [Popular]';
+    if (planSelect.options[2]) planSelect.options[2].text = 'Premium Portfolio — ₹4,300';
   }
 
-  // 6. Refresh modal if open
+  // 7. Refresh modal if open
   if (typeof setOrderPlan === 'function') {
     setOrderPlan(selectedPlan);
   }
@@ -475,24 +529,24 @@ function expireOfferPricing() {
 const PRICING_PLANS = {
   minimal: {
     name: 'Minimal Portfolio',
-    originalPrice: '₹2,500',
-    offerPrice: '₹1,999',
-    savings: 'Save ₹500',
-    amount: 1999
+    originalPrice: '₹1,999',
+    offerPrice: '₹1,000',
+    savings: 'Save ₹999',
+    amount: 1000
   },
   professional: {
     name: 'Professional Portfolio',
     originalPrice: '₹3,500',
-    offerPrice: '₹3,200',
-    savings: 'Save ₹300',
-    amount: 3200
+    offerPrice: '₹1,600',
+    savings: 'Save ₹1,900',
+    amount: 1600
   },
   premium: {
     name: 'Premium Portfolio',
-    originalPrice: '₹5,000',
-    offerPrice: '₹4,300',
-    savings: 'Save ₹700',
-    amount: 4300
+    originalPrice: '₹4,300',
+    offerPrice: '₹3,500',
+    savings: 'Save ₹800',
+    amount: 3500
   }
 };
 
@@ -507,9 +561,14 @@ function setOrderPlan(planKey) {
 
   const titleEl = document.getElementById('modalPlanTitle');
   if (titleEl) {
-    titleEl.innerText = isOfferActive && planKey === 'professional'
-      ? `${plan.name} • Special Launch Offer`
+    titleEl.innerText = isOfferActive
+      ? `${plan.name} • New Year Offer`
       : `${plan.name} • Lifetime Setup`;
+  }
+
+  const badgeEl = document.getElementById('modalOfferBadge');
+  if (badgeEl) {
+    badgeEl.innerText = isOfferActive ? 'New Year Offer' : 'Standard Plan';
   }
 
   const priceEl = document.getElementById('modalPlanPrice');
